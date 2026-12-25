@@ -61,11 +61,21 @@ gnutls_group = [
 
 codec_group = [
     Package(
-        name="lamer",
-        source_url="https://github.com/basswood-io/lamer/archive/refs/tags/v3.101.0.tar.gz",
-        source_filename="lamer-3.101.0.tar.gz",
-        sha256="81839b16fdc401e20b73389d05f32a7656008f43bcb960feff290d6f08fc109e",
-        build_system="make",
+        name="flame",
+        source_url="https://github.com/marcoarment/flame/archive/7f495df1fab3872e51bdd28ddcdc6dec3a5777c1.tar.gz",
+        source_filename="flame-7f495df1fab3872e51bdd28ddcdc6dec3a5777c1.tar.gz",
+        sha256="be0de4cff71666666e4df2d29e91703ab1d00deb17023bbd2901c9b232648edd",
+        source_dir="lame",
+        # Static and position-independent: libmp3lame is linked into the
+        # shared libavcodec. FFmpeg only encodes with it, and the frontend
+        # fails to build on Windows.
+        build_arguments=[
+            "--disable-shared",
+            "--enable-static",
+            "--with-pic",
+            "--disable-decoder",
+            "--disable-frontend",
+        ],
     ),
     Package(
         name="opus",
