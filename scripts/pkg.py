@@ -61,11 +61,9 @@ gnutls_group = [
 
 codec_group = [
     Package(
-        name="flame",
-        source_url="https://github.com/marcoarment/flame/archive/7f495df1fab3872e51bdd28ddcdc6dec3a5777c1.tar.gz",
-        source_filename="flame-7f495df1fab3872e51bdd28ddcdc6dec3a5777c1.tar.gz",
-        sha256="be0de4cff71666666e4df2d29e91703ab1d00deb17023bbd2901c9b232648edd",
-        source_dir="lame",
+        name="lame",
+        source_url="https://downloads.sourceforge.net/project/lame/lame/3.100/lame-3.100.tar.gz",
+        sha256="ddfe36cab873794038ae2c1210557ad34857a4b6bdc515785d1da9e175b1da1e",
         # Static and position-independent: libmp3lame is linked into the
         # shared libavcodec. FFmpeg only encodes with it, and the frontend
         # fails to build on Windows.
