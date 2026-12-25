@@ -180,10 +180,7 @@ def main():
         "--enable-zlib",
     ]
 
-    # x264 is skipped on 32-bit ARM (armv7)
-    ffmpeg_package.build_arguments.append("--enable-libx265")
-    if not is_arm32:
-        ffmpeg_package.build_arguments.append("--enable-libx264")
+    # LGPL-only build: libx264 and libx265 (GPL) are not built and not enabled
 
     if use_cuda:
         ffmpeg_package.build_arguments.extend(["--enable-nvenc", "--enable-nvdec"])
